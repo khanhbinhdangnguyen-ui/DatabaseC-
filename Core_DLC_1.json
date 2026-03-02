@@ -1,0 +1,36 @@
+{
+  "library": "C++ Core",
+  "version": "1.0",
+  "author": "dataset",
+  "description": "C++ core commands dataset",
+  "commands": [
+    {"id":"auto","type":"keyword","title":"auto","category":"core","summary":"Automatic type deduction.","description":"Compiler deduces variable type.","syntax":["auto x = value;"],"basic_example":{"title":"auto","code":"auto x = 10;"},"related_commands":["decltype"],"difficulty_level":1,"tags":["type"]},
+    {"id":"decltype","type":"keyword","title":"decltype","category":"core","summary":"Get expression type.","description":"Determine type of expression.","syntax":["decltype(expr) var;"],"basic_example":{"title":"decltype","code":"int a=5; decltype(a) b=6;"},"related_commands":["auto"],"difficulty_level":2,"tags":["type"]},
+    {"id":"const","type":"keyword","title":"const","category":"core","summary":"Immutable variable.","description":"Variable cannot change.","syntax":["const T x;"],"basic_example":{"title":"const","code":"const int a=5;"},"related_commands":["constexpr"],"difficulty_level":1,"tags":["const"]},
+    {"id":"constexpr","type":"keyword","title":"constexpr","category":"core","summary":"Compile-time constant.","description":"Evaluated during compilation.","syntax":["constexpr int x=5;"],"basic_example":{"title":"constexpr","code":"constexpr int a=10;"},"related_commands":["const"],"difficulty_level":2,"tags":["compiletime"]},
+    {"id":"static_cast","type":"operator","title":"static_cast","category":"operator","summary":"Compile-time cast.","description":"Safe type conversion.","syntax":["static_cast<T>(x)"],"basic_example":{"title":"cast","code":"float a=5.2; int b=static_cast<int>(a);"},"related_commands":["reinterpret_cast"],"difficulty_level":2,"tags":["cast"]},
+    {"id":"reinterpret_cast","type":"operator","title":"reinterpret_cast","category":"operator","summary":"Low level cast.","description":"Bit reinterpretation.","syntax":["reinterpret_cast<T>(x)"],"basic_example":{"title":"cast","code":"long p=10; int* x=reinterpret_cast<int*>(p);"},"related_commands":["static_cast"],"difficulty_level":5,"tags":["cast"]},
+    {"id":"dynamic_cast","type":"operator","title":"dynamic_cast","category":"operator","summary":"Runtime cast.","description":"Safe cast in inheritance.","syntax":["dynamic_cast<T*>(p)"],"basic_example":{"title":"cast","code":"Derived* d=dynamic_cast<Derived*>(b);"},"related_commands":["static_cast"],"difficulty_level":4,"tags":["cast"]},
+    {"id":"const_cast","type":"operator","title":"const_cast","category":"operator","summary":"Remove const.","description":"Modify const qualifier.","syntax":["const_cast<T>(x)"],"basic_example":{"title":"cast","code":"int* p=const_cast<int*>(&a);"},"related_commands":["static_cast"],"difficulty_level":4,"tags":["cast"]},
+    {"id":"typeid","type":"operator","title":"typeid","category":"core","summary":"Get runtime type.","description":"Returns type information.","syntax":["typeid(x)"],"basic_example":{"title":"typeid","code":"typeid(5).name();"},"related_commands":["decltype"],"difficulty_level":3,"tags":["rtti"]},
+    {"id":"noexcept","type":"keyword","title":"noexcept","category":"core","summary":"Function does not throw.","description":"Used for optimization.","syntax":["void f() noexcept;"],"basic_example":{"title":"noexcept","code":"void f() noexcept {}"},"related_commands":["throw"],"difficulty_level":3,"tags":["exception"]},
+
+    {"id":"alignof","type":"operator","title":"alignof","category":"core","summary":"Alignment of type.","description":"Return alignment requirement.","syntax":["alignof(T)"],"basic_example":{"title":"align","code":"alignof(int);"},"related_commands":["sizeof"],"difficulty_level":2,"tags":["memory"]},
+    {"id":"alignas","type":"keyword","title":"alignas","category":"core","summary":"Specify alignment.","description":"Set alignment requirement.","syntax":["alignas(16) int x;"],"basic_example":{"title":"align","code":"alignas(16) int x;"},"related_commands":["alignof"],"difficulty_level":3,"tags":["memory"]},
+
+    {"id":"template","type":"keyword","title":"template","category":"core","summary":"Generic programming.","description":"Define template.","syntax":["template<typename T>"],"basic_example":{"title":"template","code":"template<typename T> T add(T a,T b){return a+b;}"},"related_commands":["typename"],"difficulty_level":3,"tags":["template"]},
+    {"id":"typename","type":"keyword","title":"typename","category":"core","summary":"Template type keyword.","description":"Used inside templates.","syntax":["typename T"],"basic_example":{"title":"typename","code":"template<typename T>"},"related_commands":["template"],"difficulty_level":3,"tags":["template"]},
+
+    {"id":"friend","type":"keyword","title":"friend","category":"oop","summary":"Friend access.","description":"Grant private access.","syntax":["friend class A;"],"basic_example":{"title":"friend","code":"friend class B;"},"related_commands":["class"],"difficulty_level":3,"tags":["oop"]},
+
+    {"id":"virtual","type":"keyword","title":"virtual","category":"oop","summary":"Virtual function.","description":"Enable runtime polymorphism.","syntax":["virtual void f();"],"basic_example":{"title":"virtual","code":"virtual void f();"},"related_commands":["override"],"difficulty_level":3,"tags":["oop"]},
+
+    {"id":"override","type":"keyword","title":"override","category":"oop","summary":"Override virtual function.","description":"Ensures override correctness.","syntax":["void f() override;"],"basic_example":{"title":"override","code":"void f() override {}"},"related_commands":["virtual"],"difficulty_level":3,"tags":["oop"]},
+
+    {"id":"final","type":"keyword","title":"final","category":"oop","summary":"Prevent override.","description":"Stops inheritance or override.","syntax":["class A final {};"],"basic_example":{"title":"final","code":"class A final {};"},"related_commands":["override"],"difficulty_level":3,"tags":["oop"]},
+
+    {"id":"mutable","type":"keyword","title":"mutable","category":"core","summary":"Mutable member.","description":"Allows modification in const object.","syntax":["mutable int x;"],"basic_example":{"title":"mutable","code":"mutable int cache;"},"related_commands":["const"],"difficulty_level":3,"tags":["core"]},
+
+    {"id":"volatile","type":"keyword","title":"volatile","category":"core","summary":"Prevent optimization.","description":"Variable may change externally.","syntax":["volatile int x;"],"basic_example":{"title":"volatile","code":"volatile int flag;"},"related_commands":["const"],"difficulty_level":3,"tags":["memory"]}
+  ]
+}
